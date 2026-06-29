@@ -99,6 +99,24 @@ a { text-decoration: none; color: inherit; }
 .nav a { font-size: 14px; font-weight: 600; color: var(--text); transition: color 0.2s; }
 .nav a:hover { color: var(--green); }
 .burger { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text); }
+
+/* Language switcher */
+.lang-switcher { display: flex; gap: 4px; margin-left: 8px; }
+.lang-btn {
+  background: none;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-light);
+  font-family: 'Open Sans', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.lang-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.lang-btn:hover:not(.active) { border-color: var(--green); color: var(--green); }
 .mobile-nav {
   display: none;
   flex-direction: column;
