@@ -290,6 +290,21 @@ a { text-decoration: none; color: inherit; }
 .horse-details i { width: 16px; opacity: 0.7; }
 .horse-price { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; font-family: 'Merriweather', serif; }
 
+/* Price tiers (horse rides) */
+.horses-grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin: 0 auto; }
+.price-tiers { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.price-tier {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.tier-time { font-size: 14px; opacity: 0.85; display: flex; align-items: center; gap: 7px; }
+.tier-price { font-size: 1.1rem; font-weight: 700; font-family: 'Merriweather', serif; }
+
 /* ===== BENEFITS ===== */
 .benefits { padding: 80px 0; background: var(--green-light); }
 .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
@@ -459,6 +474,7 @@ a { text-decoration: none; color: inherit; }
 
   .products-grid,
   .horses-grid,
+  .horses-grid-2,
   .reviews-grid,
   .benefits-grid { grid-template-columns: 1fr; }
 
