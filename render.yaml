@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ferma-asyl
+    env: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
