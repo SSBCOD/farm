@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ферма Асыл — Молоко, Кымыз, Конные прогулки</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+
+  <!-- НАВИГАЦИЯ -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">Ферма <strong>Асыл</strong></span>
+      </div>
+      <nav class="nav">
+        <a href="#about">О нас</a>
+        <a href="#products">Продукты</a>
+        <a href="#horses">Конные прогулки</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <button class="burger" onclick="toggleMenu()">&#9776;</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#about" onclick="toggleMenu()">О нас</a>
+      <a href="#products" onclick="toggleMenu()">Продукты</a>
+      <a href="#horses" onclick="toggleMenu()">Конные прогулки</a>
+      <a href="#gallery" onclick="toggleMenu()">Галерея</a>
+      <a href="#contact" onclick="toggleMenu()">Контакты</a>
+    </div>
+  </header>
+
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Натуральные продукты<br/>прямо с фермы</h1>
+      <p>Свежее молоко, традиционный кымыз и незабываемые конные прогулки<br/>в живописных просторах казахской степи</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">Наши продукты</a>
+        <a href="#horses" class="btn btn-outline">Конные прогулки</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Прокрутите вниз</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- О НАС -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80"
+            alt="Наша ферма — коровы на пастбище"
+            class="about-img"
+          />
+          <div class="about-badge">
+            <strong>15+</strong>
+            <span>лет опыта</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-label">О нашей ферме</span>
+          <h2>Традиции, которым мы верны</h2>
+          <p>Наша семейная ферма находится в сердце казахской степи. Мы разводим коров и лошадей, производим натуральные молочные продукты по традиционным рецептам, которые передаются из поколения в поколение.</p>
+          <p>Здесь всё честно: никакой химии, никаких консервантов. Только земля, солнце и труд.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <strong>50+</strong>
+              <span>голов скота</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>натуральное</span>
+            </div>
+            <div class="stat">
+              <strong>20+</strong>
+              <span>лошадей</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОДУКТЫ -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Наши продукты</span>
+        <h2>Прямо с фермы — к вашему столу</h2>
+        <p>Всё производится в экологически чистых условиях без химических добавок</p>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-bottle-water"></i></div>
+          <h3>Коровье молоко</h3>
+          <p>Свежее цельное молоко от здоровых коров, пасущихся на открытых пастбищах. Богатое жирами и витаминами.</p>
+          <ul class="product-features">
+            <li>Жирность 3.5–4.5%</li>
+            <li>Ежедневный удой</li>
+            <li>Без пастеризации (по запросу)</li>
+          </ul>
+          <div class="product-price">от 300 ₸ / литр</div>
+          <a href="#contact" class="btn btn-small">Заказать</a>
+        </div>
+
+        <div class="product-card featured">
+          <div class="featured-label">Популярное</div>
+          <div class="product-icon"><i class="fas fa-flask"></i></div>
+          <h3>Кымыз</h3>
+          <p>Традиционный казахский напиток из кобыльего молока. Приготовлен по старинным рецептам — полезный, освежающий, с мягкой кислинкой.</p>
+          <ul class="product-features">
+            <li>Натуральное брожение</li>
+            <li>Богат пробиотиками</li>
+            <li>Сезонный продукт (май–октябрь)</li>
+          </ul>
+          <div class="product-price">от 800 ₸ / литр</div>
+          <a href="#contact" class="btn btn-primary-small">Заказать</a>
+        </div>
+
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-cheese"></i></div>
+          <h3>Сливки и масло</h3>
+          <p>Домашние сливки и сливочное масло из натурального коровьего молока. Насыщенный вкус, который не забудешь.</p>
+          <ul class="product-features">
+            <li>Сливки 30–35% жирности</li>
+            <li>Масло сладкосливочное</li>
+            <li>Без растительных жиров</li>
+          </ul>
+          <div class="product-price">от 1 500 ₸ / кг</div>
+          <a href="#contact" class="btn btn-small">Заказать</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- КОННЫЕ ПРОГУЛКИ -->
+  <section class="horses" id="horses">
+    <div class="horses-bg"></div>
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-label light">Активный отдых</span>
+        <h2>Конные прогулки</h2>
+        <p>Почувствуйте свободу казахской степи верхом на лошади</p>
+      </div>
+      <div class="horses-grid">
+        <div class="horse-card">
+          <div class="horse-icon"><i class="fas fa-sun"></i></div>
+          <h3>Прогулка на закате</h3>
+          <p>1–2 часа по живописным тропам. Идеально для начинающих и детей. Инструктор сопровождает всю группу.</p>
+          <div class="horse-details">
+            <span><i class="fas fa-clock"></i> 1–2 часа</span>
+            <span><i class="fas fa-user"></i> Любой уровень</span>
+            <span><i class="fas fa-users"></i> Группа до 8 чел.</span>
+          </div>
+          <div class="horse-price">5 000 ₸ / чел.</div>
+          <a href="#contact" class="btn btn-outline-light">Записаться</a>
+        </div>
+
+        <div class="horse-card featured-horse">
+          <div class="horse-icon"><i class="fas fa-horse"></i></div>
+          <h3>Степной маршрут</h3>
+          <p>3–4 часа через бескрайние степные просторы. Для тех, кто уже умеет держаться в седле. Включает пикник в степи.</p>
+          <div class="horse-details">
+            <span><i class="fas fa-clock"></i> 3–4 часа</span>
+            <span><i class="fas fa-star"></i> Средний уровень</span>
+            <span><i class="fas fa-utensils"></i> Пикник включён</span>
+          </div>
+          <div class="horse-price">12 000 ₸ / чел.</div>
+          <a href="#contact" class="btn btn-white">Записаться</a>
+        </div>
+
+        <div class="horse-card">
+          <div class="horse-icon"><i class="fas fa-campground"></i></div>
+          <h3>День на ферме</h3>
+          <p>Полный день: прогулка, кормление животных, обед с кымызом, мастер-класс по уходу за лошадьми.</p>
+          <div class="horse-details">
+            <span><i class="fas fa-calendar-day"></i> Весь день</span>
+            <span><i class="fas fa-utensils"></i> Обед включён</span>
+            <span><i class="fas fa-horse-head"></i> Мастер-класс</span>
+          </div>
+          <div class="horse-price">25 000 ₸ / чел.</div>
+          <a href="#contact" class="btn btn-outline-light">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="benefits">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit">
+          <div class="benefit-icon"><i class="fas fa-leaf"></i></div>
+          <h4>100% натуральное</h4>
+          <p>Без химии, ГМО и консервантов</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon"><i class="fas fa-truck"></i></div>
+          <h4>Доставка</h4>
+          <p>Привезём свежий продукт к вашей двери</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon"><i class="fas fa-house-heart"></i></div>
+          <h4>Семейная ферма</h4>
+          <p>Работаем с душой и любовью к делу</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon"><i class="fas fa-shield-halved"></i></div>
+          <h4>Ветконтроль</h4>
+          <p>Все животные проходят регулярные проверки</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Наша жизнь</span>
+        <h2>Галерея фермы</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item big">
+          <img
+            src="https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=800&q=80"
+            alt="Наши коровы на пастбище"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80"
+            alt="Свежий кымыз"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80"
+            alt="Наши лошади"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=600&q=80"
+            alt="Пастбища и степь"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1534307671554-9a6d81f4d629?auto=format&fit=crop&w=600&q=80"
+            alt="Конные прогулки"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Отзывы</span>
+        <h2>Что говорят наши гости</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Кымыз просто отменный! Покупаем каждое лето, дети в восторге. Настоящий вкус детства."</p>
+          <div class="reviewer">— Айгуль М., Алматы</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Брали конную прогулку на весь день — это незабываемо. Пикник в степи с кымызом — что ещё нужно?"</p>
+          <div class="reviewer">— Дмитрий К., Астана</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Молоко и масло берём регулярно. Качество отличное, доставка в срок. Спасибо за труд!"</p>
+          <div class="reviewer">— Зарина Б., Шымкент</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label">Свяжитесь с нами</span>
+          <h2>Как нас найти</h2>
+          <p>Готовы ответить на любые вопросы, принять заказ или записать на прогулку!</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
+              <div>
+                <strong>Адрес</strong>
+                <p>Алматинская область, с. Тургень</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon"><i class="fas fa-phone"></i></span>
+              <div>
+                <strong>Телефон / WhatsApp</strong>
+                <p><a href="tel:+77001234567">+7 700 123 45 67</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon"><i class="fas fa-clock"></i></span>
+              <div>
+                <strong>Режим работы</strong>
+                <p>Ежедневно с 8:00 до 20:00</p>
+              </div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://wa.me/77001234567" class="social-btn" target="_blank">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://instagram.com/" class="social-btn" target="_blank">
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" onsubmit="submitForm(event)">
+            <h3>Оставьте заявку</h3>
+            <div class="form-group">
+              <label>Ваше имя</label>
+              <input type="text" placeholder="Введите имя" required />
+            </div>
+            <div class="form-group">
+              <label>Телефон / WhatsApp</label>
+              <input type="tel" placeholder="+7 700 000 00 00" required />
+            </div>
+            <div class="form-group">
+              <label>Что вас интересует?</label>
+              <select>
+                <option value="">Выберите...</option>
+                <option>Коровье молоко</option>
+                <option>Кымыз</option>
+                <option>Сливки и масло</option>
+                <option>Конные прогулки</option>
+                <option>День на ферме</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Сообщение</label>
+              <textarea placeholder="Дополнительные пожелания..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Отправить заявку</button>
+            <div class="form-success" id="formSuccess">✅ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">🌿</span>
+        <span>Ферма <strong>Асыл</strong></span>
+      </div>
+      <p>© 2024 Ферма Асыл. Все права защищены.</p>
+      <p>Натуральные продукты и конные прогулки в Казахстане</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/77001234567" class="whatsapp-float" target="_blank" aria-label="Написать в WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>
