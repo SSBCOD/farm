@@ -34,22 +34,63 @@ function submitForm(e) {
   }, 1000);
 }
 
-// Scroll animations
-const observer = new IntersectionObserver((entries) => {
+// Scroll animations with stagger
+const animGroups = [
+  '.product-card',
+  '.horse-card',
+  '.review-card',
+  '.benefit',
+  '.gallery-item',
+  '.section-header',
+  '.about-grid',
+  '.contact-grid',
+];
+
+animGroups.forEach(sel => {
+  document.querySelectorAll(sel).forEach(el => el.classList.add('anim-ready'));
+});
+
+const scrollObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
+      entry.target.classList.add('anim-visible');
+      scrollObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.12 });
 
-document.querySelectorAll('.product-card, .horse-card, .review-card, .benefit, .gallery-item').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(30px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  observer.observe(el);
-});
+document.querySelectorAll('.anim-ready').forEach(el => scrollObserver.observe(el));
+
+// Counter animation for stats
+function animateCounter(el, target, suffix) {
+  let start = 0;
+  const duration = 1400;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const statEls = entry.target.querySelectorAll('.stat strong');
+      statEls.forEach(el => {
+        const raw = el.textContent.trim();
+        if (raw.includes('+')) animateCounter(el, parseInt(raw), '+');
+        else if (raw.includes('%')) animateCounter(el, parseInt(raw), '%');
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.about-stats');
+if (statsEl) statsObserver.observe(statsEl);
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(link => {
