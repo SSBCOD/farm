@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Жақсылық Тұрсын — Портфолио</title>
+
+<!-- Google Fonts: Inter — основной текст, Caveat — рукописная наклейка -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ====== СКРОЛЛ-КОНТЕЙНЕР: оба экрана живут здесь, JS/GSAP управляет переходом ====== -->
+<div id="smooth-wrapper">
+
+  <!-- ===================== ЭКРАН 1 — тёмный, ретро Mac ===================== -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-inner">
+
+      <!-- Ретро-компьютер Macintosh 128k, нарисован чистым CSS -->
+      <div class="mac">
+        <div class="mac-body">
+          <div class="mac-top-vents"></div>
+
+          <div class="mac-screen-frame">
+            <!-- мини-панель меню в стиле старого графического редактора -->
+            <div class="mac-menubar">
+              <span class="apple-icon">⌘</span>
+              <span>File</span>
+              <span>Edit</span>
+              <span>Goodies</span>
+              <span>Font</span>
+              <span>FontSize</span>
+              <span>Style</span>
+            </div>
+
+            <div class="mac-screen-content">
+              <!-- колонка инструментов слева -->
+              <div class="mac-toolbar">
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+              </div>
+
+              <!-- место под фото/аватар -->
+              <div class="mac-avatar">
+                <img src="images/avatar.png" alt="Жақсылық Тұрсын" onerror="this.onerror=null;this.src='';this.parentElement.classList.add('avatar-fallback');" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mac-disk-slot"></div>
+          <div class="mac-logo-dot"></div>
+        </div>
+        <div class="mac-base"></div>
+      </div>
+
+      <!-- наклейка-стикер под Mac -->
+      <div class="sticker">
+        <span>ЖАҚСЫЛЫҚ ТҰРСЫН FILES</span>
+      </div>
+
+    </div>
+
+    <!-- бегущая строка внизу первого экрана -->
+    <div class="marquee">
+      <div class="marquee-track" id="marquee-track">
+        <!-- содержимое генерируется в script.js (дублируется для бесшовности) -->
+      </div>
+    </div>
+
+    <div class="scroll-hint">scroll ↓</div>
+  </section>
+
+  <!-- спейсер: даёт «пространство» прокрутки, на котором экран 1 уезжает вверх -->
+  <div id="reveal-spacer"></div>
+
+  <!-- ===================== ЭКРАН 2 — светлый, лента работ ===================== -->
+  <section id="screen-work" class="screen">
+    <h2 class="work-title">Sample Work</h2>
+
+    <!-- горизонтальная лента: вертикальный скролл превращается в horizontal translate -->
+    <div class="work-track-wrap">
+      <div class="work-track" id="work-track">
+        <!-- карточки проектов генерируются циклом в script.js -->
+
+        <!-- последняя карточка — "About me" -->
+        <div class="paper-card about-card" data-rotate="-2">
+          <div class="tape tape-purple"></div>
+          <div class="paper-inner about-inner">
+            <p class="about-eyebrow">Let's get personal</p>
+            <h3>About me</h3>
+            <p class="about-text" id="about-text"></p>
+            <div class="about-contacts">
+              <a id="about-email" href="#">email</a>
+              <a id="about-tg" href="#" target="_blank" rel="noopener">telegram</a>
+            </div>
+          </div>
+          <p class="paper-caption">About me</p>
+          <p class="paper-category">Жақсылық Тұрсын</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- GSAP + ScrollTrigger через CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

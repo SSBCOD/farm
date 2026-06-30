@@ -1,0 +1,389 @@
+/* =========================================================
+   ГДЕ ЧТО МЕНЯТЬ:
+   - Цвета фонов экранов:   .screen#screen-intro / #screen-work
+   - Скорость бегущей строки: --marquee-duration ниже
+   - Цвета скотча на листах: .tape-* классы
+   ========================================================= */
+
+:root {
+  --marquee-duration: 18s; /* скорость бегущей строки — меньше = быстрее */
+  --bg-dark: #0a0a0a;
+  --bg-light: #e6e6e6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  /* НЕ ставим height:100% — иначе документ не растягивается под контент
+     и вертикальная прокрутка (а с ней и все ScrollTrigger-анимации) ломается */
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+#smooth-wrapper { position: relative; }
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===================== ЭКРАН 1 ===================== */
+/* Интро — фиксированный слой ПОВЕРХ ленты работ; при скролле уезжает вверх,
+   открывая экран 2 (эффект «занавеса»). Двигается через GSAP (см. script.js). */
+#screen-intro {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* «пустое» пространство прокрутки, на длине которого интро уезжает вверх */
+#reveal-spacer { height: 100vh; }
+
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  transform: translateY(-3vh);
+}
+
+/* ----- Macintosh 128k, чистый CSS ----- */
+.mac { display: flex; flex-direction: column; align-items: center; }
+
+.mac-body {
+  width: 280px;
+  background: linear-gradient(155deg, #d8d6d2, #b8b6b2 55%, #9c9a96);
+  border-radius: 26px 26px 14px 14px;
+  padding: 18px 16px 24px;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.6),
+    inset 0 -6px 10px rgba(0,0,0,.25),
+    0 20px 40px rgba(0,0,0,.55);
+  position: relative;
+}
+
+.mac-top-vents {
+  width: 50px;
+  height: 6px;
+  margin: 0 auto 10px;
+  background: repeating-linear-gradient(90deg, #6e6c68 0 3px, transparent 3px 7px);
+  border-radius: 3px;
+  opacity: .6;
+}
+
+.mac-screen-frame {
+  background: #2c2b29;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: inset 0 0 0 2px #44423f, 0 2px 4px rgba(0,0,0,.4);
+}
+
+.mac-menubar {
+  background: #f2f2ee;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 6px;
+  font-weight: 600;
+  color: #1a1a1a;
+  padding: 3px 6px;
+  border-bottom: 1px solid #b9b9b3;
+  letter-spacing: .2px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.apple-icon { font-size: 7px; }
+
+.mac-screen-content {
+  background: #f7f7f3;
+  display: flex;
+  height: 150px;
+}
+
+.mac-toolbar {
+  width: 22px;
+  background: #ececE6;
+  border-right: 1px solid #c9c9c2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  align-content: start;
+}
+.tool {
+  width: 7px; height: 7px;
+  background: #1a1a1a;
+  opacity: .55;
+  border-radius: 1px;
+}
+
+.mac-avatar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(0deg, transparent 49%, #d9d9d2 50%, transparent 51%),
+    linear-gradient(90deg, transparent 49%, #d9d9d2 50%, transparent 51%);
+  background-size: 12px 12px;
+}
+.mac-avatar img {
+  width: 84%;
+  height: 84%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  image-rendering: pixelated;
+}
+/* плейсхолдер, если фото ещё не положили */
+.mac-avatar.avatar-fallback::before {
+  content: "☺";
+  font-size: 56px;
+  color: #1a1a1a;
+  opacity: .35;
+}
+.mac-avatar.avatar-fallback img { display: none; }
+
+.mac-disk-slot {
+  width: 28px;
+  height: 3px;
+  background: #6e6c68;
+  border-radius: 2px;
+  margin: 14px auto 0;
+}
+
+.mac-logo-dot {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8a8884;
+}
+
+.mac-base {
+  width: 220px;
+  height: 14px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #b3b1ac, #918f8a);
+  border-radius: 0 0 10px 10px;
+}
+
+/* ----- наклейка / стикер ----- */
+.sticker {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 22px;
+  color: #2a2a2a;
+  background: #fdf6e3;
+  padding: 8px 22px 10px;
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  position: relative;
+}
+.sticker::before {
+  /* кусочек "скотча" сверху ярлычка */
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 70px;
+  height: 18px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.3);
+}
+
+/* ----- бегущая строка ----- */
+.marquee {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  padding: 10px 0;
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+.marquee-item {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: #fff;
+  padding: 0 18px;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* трек продублирован х2 => -50% = бесшовно */
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  opacity: .4;
+  letter-spacing: 2px;
+}
+
+/* ===================== ЭКРАН 2 ===================== */
+#screen-work {
+  background: var(--bg-light);
+  color: #1a1a1a;
+  z-index: 3;
+}
+
+.work-title {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  font-weight: 600;
+  z-index: 5;
+}
+
+.work-track-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.work-track {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 0 12vw;
+  will-change: transform;
+}
+
+/* ----- лист бумаги / карточка проекта ----- */
+.paper-card {
+  flex: 0 0 auto;
+  width: 280px;
+  background: #fff;
+  padding: 14px 14px 26px;
+  box-shadow: 0 18px 34px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08);
+  position: relative;
+  text-align: center;
+}
+
+.paper-thumb {
+  width: 100%;
+  height: 320px;
+  background: #d9d9d9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.paper-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* плейсхолдер для отсутствующей картинки проекта */
+.paper-thumb .thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a8a8a;
+  padding: 16px;
+  background: repeating-linear-gradient(45deg, #d9d9d9 0 10px, #cfcfcf 10px 20px);
+}
+
+.paper-caption {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.paper-category {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+/* кусочки цветного скотча на карточках */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  opacity: .85;
+}
+.tape-red    { background: #d6453d; transform: translateX(-50%) rotate(-3deg); }
+.tape-yellow { background: #e6c34a; transform: translateX(-50%) rotate(2deg); }
+.tape-black  { background: #2a2a2a; transform: translateX(-50%) rotate(-2deg); }
+.tape-blue   { background: #3f6fb0; transform: translateX(-50%) rotate(3deg); }
+.tape-purple { background: #7a5ca8; transform: translateX(-50%) rotate(-2deg); }
+
+/* ----- карточка About me ----- */
+.about-card { width: 340px; }
+.about-inner {
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-align: left;
+}
+.about-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+.about-inner h3 { font-size: 22px; }
+.about-text { font-size: 13px; line-height: 1.6; color: #4a4a4a; }
+.about-contacts { display: flex; gap: 16px; margin-top: 6px; }
+.about-contacts a {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-decoration: underline;
+}
+
+/* ===================== АДАПТИВ ===================== */
+@media (max-width: 640px) {
+  .mac-body { width: 220px; }
+  .mac-screen-content { height: 120px; }
+  .sticker { font-size: 18px; }
+
+  .work-track { gap: 36px; padding: 0 8vw; }
+  .paper-card, .about-card { width: 220px; }
+  .paper-thumb { height: 240px; }
+  .about-inner { height: 240px; }
+}
