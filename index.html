@@ -1,386 +1,122 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ферма Abdi — Молоко, Кымыз, Конные прогулки</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Жақсылық Тұрсын — Портфолио</title>
+
+<!-- Google Fonts: Inter — основной текст, Caveat — рукописная наклейка -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- НАВИГАЦИЯ -->
-  <header class="header">
-    <div class="container nav-container">
-      <div class="logo">
-        <span class="logo-icon">🌿</span>
-        <span class="logo-text">Ферма <strong>Abdi</strong></span>
-      </div>
-      <nav class="nav">
-        <a href="#about" data-i18n="nav-about">О нас</a>
-        <a href="#products" data-i18n="nav-products">Продукты</a>
-        <a href="#horses" data-i18n="nav-horses">Конные прогулки</a>
-        <a href="#gallery" data-i18n="nav-gallery">Галерея</a>
-        <a href="#contact" data-i18n="nav-contact">Контакты</a>
-      </nav>
-      <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="ru" onclick="switchLang('ru')">RU</button>
-        <button class="lang-btn" data-lang="kz" onclick="switchLang('kz')">ҚАЗ</button>
-      </div>
-      <button class="burger" onclick="toggleMenu()">&#9776;</button>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#about" onclick="toggleMenu()" data-i18n="nav-about">О нас</a>
-      <a href="#products" onclick="toggleMenu()" data-i18n="nav-products">Продукты</a>
-      <a href="#horses" onclick="toggleMenu()" data-i18n="nav-horses">Конные прогулки</a>
-      <a href="#gallery" onclick="toggleMenu()" data-i18n="nav-gallery">Галерея</a>
-      <a href="#contact" onclick="toggleMenu()" data-i18n="nav-contact">Контакты</a>
-    </div>
-  </header>
+<!-- ====== СКРОЛЛ-КОНТЕЙНЕР: оба экрана живут здесь, JS/GSAP управляет переходом ====== -->
+<div id="smooth-wrapper">
 
-  <!-- ГЕРОЙ -->
-  <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h1 data-i18n-html="hero-title">Натуральные продукты<br/>прямо с фермы</h1>
-      <p data-i18n-html="hero-sub">Свежее молоко, традиционный кымыз и незабываемые конные прогулки<br/>от семьи Abdi — в живописных просторах казахской степи</p>
-      <div class="hero-buttons">
-        <a href="#products" class="btn btn-primary" data-i18n="btn-products">Наши продукты</a>
-        <a href="#horses" class="btn btn-outline" data-i18n="btn-rides">Конные прогулки</a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <span data-i18n="scroll-down">Прокрутите вниз</span>
-      <div class="scroll-arrow"></div>
-    </div>
-  </section>
+  <!-- ===================== ЭКРАН 1 — тёмный, ретро Mac ===================== -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-inner">
 
-  <!-- О НАС -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image">
-          <img
-            src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80"
-            alt="Наша ферма — коровы на пастбище"
-            class="about-img"
-          />
-          <div class="about-badge">
-            <strong>15+</strong>
-            <span data-i18n="badge-years">лет опыта</span>
-          </div>
-        </div>
-        <div class="about-text">
-          <span class="section-label" data-i18n="about-label">О нашей ферме</span>
-          <h2 data-i18n="about-title">Традиции, которым мы верны</h2>
-          <p data-i18n="about-p1">Семейная ферма Abdi — в сердце казахской степи. Мы разводим коров и лошадей, производим натуральные молочные продукты по традиционным рецептам, которые передаются из поколения в поколение.</p>
-          <p data-i18n="about-p2">Здесь всё честно: никакой химии, никаких консервантов. Только земля, солнце и труд.</p>
-          <div class="about-stats">
-            <div class="stat">
-              <strong>50+</strong>
-              <span data-i18n="stat-cattle">голов скота</span>
+      <!-- Ретро-компьютер Macintosh 128k, нарисован чистым CSS -->
+      <div class="mac">
+        <div class="mac-body">
+          <div class="mac-top-vents"></div>
+
+          <div class="mac-screen-frame">
+            <!-- мини-панель меню в стиле старого графического редактора -->
+            <div class="mac-menubar">
+              <span class="apple-icon">⌘</span>
+              <span>File</span>
+              <span>Edit</span>
+              <span>Goodies</span>
+              <span>Font</span>
+              <span>FontSize</span>
+              <span>Style</span>
             </div>
-            <div class="stat">
-              <strong>100%</strong>
-              <span data-i18n="stat-natural">натуральное</span>
-            </div>
-            <div class="stat">
-              <strong>20+</strong>
-              <span data-i18n="stat-horses">лошадей</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ПРОДУКТЫ -->
-  <section class="products" id="products">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label" data-i18n="products-label">Наши продукты</span>
-        <h2 data-i18n="products-title">Прямо с фермы — к вашему столу</h2>
-        <p data-i18n="products-sub">Всё производится в экологически чистых условиях без химических добавок</p>
-      </div>
-      <div class="products-grid">
-
-        <div class="product-card">
-          <div class="product-icon"><i class="fas fa-bottle-water"></i></div>
-          <h3 data-i18n="milk-title">Коровье молоко</h3>
-          <p data-i18n="milk-desc">Свежее цельное молоко от здоровых коров, пасущихся на открытых пастбищах. Богатое жирами и витаминами.</p>
-          <ul class="product-features">
-            <li data-i18n="milk-f1">Жирность 3.5–4.5%</li>
-            <li data-i18n="milk-f2">Ежедневный удой</li>
-            <li data-i18n="milk-f3">Без пастеризации (по запросу)</li>
-          </ul>
-          <div class="product-price" data-i18n="milk-price">от 600 ₸ / литр</div>
-          <a href="#contact" class="btn btn-small" data-i18n="btn-order">Заказать</a>
-        </div>
-
-        <div class="product-card featured">
-          <div class="featured-label" data-i18n="popular">Популярное</div>
-          <div class="product-icon"><i class="fas fa-flask"></i></div>
-          <h3 data-i18n="kymyz-title">Кымыз</h3>
-          <p data-i18n="kymyz-desc">Традиционный казахский напиток из кобыльего молока. Приготовлен по старинным рецептам — полезный, освежающий, с мягкой кислинкой.</p>
-          <ul class="product-features">
-            <li data-i18n="kymyz-f1">Натуральное брожение</li>
-            <li data-i18n="kymyz-f2">Богат пробиотиками</li>
-            <li data-i18n="kymyz-f3">Сезонный продукт (май–октябрь)</li>
-          </ul>
-          <div class="product-price" data-i18n="kymyz-price">от 1 200 ₸ / литр</div>
-          <a href="#contact" class="btn btn-primary-small" data-i18n="btn-order">Заказать</a>
-        </div>
-
-        <div class="product-card">
-          <div class="product-icon"><i class="fas fa-cheese"></i></div>
-          <h3 data-i18n="cream-title">Сливки и масло</h3>
-          <p data-i18n="cream-desc">Домашние сливки и сливочное масло из натурального коровьего молока. Насыщенный вкус, который не забудешь.</p>
-          <ul class="product-features">
-            <li data-i18n="cream-f1">Сливки 30–35% жирности</li>
-            <li data-i18n="cream-f2">Масло сладкосливочное</li>
-            <li data-i18n="cream-f3">Без растительных жиров</li>
-          </ul>
-          <div class="product-price" data-i18n="cream-price">от 1 500 ₸ / кг</div>
-          <a href="#contact" class="btn btn-small" data-i18n="btn-order">Заказать</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- КОННЫЕ ПРОГУЛКИ -->
-  <section class="horses" id="horses">
-    <div class="horses-bg"></div>
-    <div class="container">
-      <div class="section-header light">
-        <span class="section-label light" data-i18n="horses-label">Конный туризм</span>
-        <h2 data-i18n="horses-title">Конные прогулки</h2>
-        <p data-i18n="horses-sub">Настоящая прогулка верхом по казахской степи — свобода, воздух и живая природа</p>
-      </div>
-      <div class="horses-grid horses-grid-2">
-
-        <div class="horse-card">
-          <div class="horse-icon"><i class="fas fa-horse-head"></i></div>
-          <h3 data-i18n="walk-title">Прогулка шагом</h3>
-          <p data-i18n="walk-desc">Спокойная верховая прогулка без скачки. Подходит для новичков и детей. Инструктор рядом на протяжении всей прогулки.</p>
-          <div class="horse-details">
-            <span><i class="fas fa-user"></i> <span data-i18n="walk-d1">Любой уровень, дети от 5 лет</span></span>
-            <span><i class="fas fa-shield-halved"></i> <span data-i18n="walk-d2">Инструктор в сопровождении</span></span>
-          </div>
-          <div class="price-tiers">
-            <div class="price-tier">
-              <span class="tier-time"><i class="fas fa-clock"></i> <span data-i18n="hour1">1 час</span></span>
-              <span class="tier-price">8 000 ₸</span>
-            </div>
-            <div class="price-tier">
-              <span class="tier-time"><i class="fas fa-clock"></i> <span data-i18n="hour2">2 часа</span></span>
-              <span class="tier-price">15 000 ₸</span>
-            </div>
-          </div>
-          <a href="#contact" class="btn btn-outline-light" data-i18n="btn-signup">Записаться</a>
-        </div>
-
-        <div class="horse-card featured-horse">
-          <div class="horse-icon"><i class="fas fa-horse"></i></div>
-          <h3 data-i18n="ride-title">Скачка верхом</h3>
-          <p data-i18n="ride-desc">Динамичная прогулка с рысью и скачкой. Для тех, кто умеет держаться в седле и хочет настоящей скорости и адреналина.</p>
-          <div class="horse-details">
-            <span><i class="fas fa-star"></i> <span data-i18n="ride-d1">Для опытных наездников</span></span>
-            <span><i class="fas fa-wind"></i> <span data-i18n="ride-d2">Рысь и скачка включены</span></span>
-          </div>
-          <div class="price-tiers">
-            <div class="price-tier">
-              <span class="tier-time"><i class="fas fa-clock"></i> <span data-i18n="hour1">1 час</span></span>
-              <span class="tier-price">10 000 ₸</span>
-            </div>
-            <div class="price-tier">
-              <span class="tier-time"><i class="fas fa-clock"></i> <span data-i18n="hour2">2 часа</span></span>
-              <span class="tier-price">18 000 ₸</span>
-            </div>
-          </div>
-          <a href="#contact" class="btn btn-white" data-i18n="btn-signup">Записаться</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ПРЕИМУЩЕСТВА -->
-  <section class="benefits">
-    <div class="container">
-      <div class="benefits-grid">
-        <div class="benefit">
-          <div class="benefit-icon"><i class="fas fa-leaf"></i></div>
-          <h4 data-i18n="ben-label1">100% натуральное</h4>
-          <p data-i18n="ben-desc1">Без химии, ГМО и консервантов</p>
-        </div>
-        <div class="benefit">
-          <div class="benefit-icon"><i class="fas fa-truck"></i></div>
-          <h4 data-i18n="ben-label2">Доставка</h4>
-          <p data-i18n="ben-desc2">Привезём свежий продукт к вашей двери</p>
-        </div>
-        <div class="benefit">
-          <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
-          <h4 data-i18n="ben-label3">Семейная ферма</h4>
-          <p data-i18n="ben-desc3">Работаем с душой и любовью к делу</p>
-        </div>
-        <div class="benefit">
-          <div class="benefit-icon"><i class="fas fa-shield-halved"></i></div>
-          <h4 data-i18n="ben-label4">Ветконтроль</h4>
-          <p data-i18n="ben-desc4">Все животные проходят регулярные проверки</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ГАЛЕРЕЯ -->
-  <section class="gallery" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label" data-i18n="gallery-label">Наша жизнь</span>
-        <h2 data-i18n="gallery-title">Галерея фермы</h2>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item big">
-          <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=800&q=80" alt="Наши коровы на пастбище" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80" alt="Свежий кымыз" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80" alt="Наши лошади" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=600&q=80" alt="Пастбища и степь" loading="lazy" />
-        </div>
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1534307671554-9a6d81f4d629?auto=format&fit=crop&w=600&q=80" alt="Конные прогулки" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ОТЗЫВЫ -->
-  <section class="reviews">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label" data-i18n="reviews-label">Отзывы</span>
-        <h2 data-i18n="reviews-title">Что говорят наши гости</h2>
-      </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p data-i18n="review1">"Кымыз просто отменный! Покупаем каждое лето, дети в восторге. Настоящий вкус детства."</p>
-          <div class="reviewer">— Айгуль М., Алматы</div>
-        </div>
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p data-i18n="review2">"Брали конную прогулку — это незабываемо. Скачка по степи — что ещё нужно?"</p>
-          <div class="reviewer">— Дмитрий К., Астана</div>
-        </div>
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p data-i18n="review3">"Молоко и масло берём регулярно. Качество отличное, доставка в срок. Спасибо за труд!"</p>
-          <div class="reviewer">— Зарина Б., Шымкент</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- КОНТАКТЫ -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <span class="section-label" data-i18n="contact-label">Свяжитесь с нами</span>
-          <h2 data-i18n="contact-title">Как нас найти</h2>
-          <p data-i18n="contact-sub">Готовы ответить на любые вопросы, принять заказ или записать на прогулку!</p>
-          <div class="contact-items">
-            <div class="contact-item">
-              <span class="contact-icon"><i class="fas fa-location-dot"></i></span>
-              <div>
-                <strong data-i18n="contact-address-label">Адрес</strong>
-                <p data-i18n="contact-address">Алматинская область, с. Тургень</p>
+            <div class="mac-screen-content">
+              <!-- колонка инструментов слева -->
+              <div class="mac-toolbar">
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
+                <span class="tool"></span>
               </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon"><i class="fas fa-phone"></i></span>
-              <div>
-                <strong data-i18n="contact-phone-label">Телефон / WhatsApp</strong>
-                <p><a href="tel:+77001234567">+7 700 123 45 67</a></p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon"><i class="fas fa-clock"></i></span>
-              <div>
-                <strong data-i18n="contact-hours-label">Режим работы</strong>
-                <p data-i18n="contact-hours">Ежедневно с 8:00 до 20:00</p>
+
+              <!-- место под фото/аватар -->
+              <div class="mac-avatar">
+                <img src="images/avatar.png" alt="Жақсылық Тұрсын" onerror="this.onerror=null;this.src='';this.parentElement.classList.add('avatar-fallback');" />
               </div>
             </div>
           </div>
-          <div class="social-links">
-            <a href="https://wa.me/77001234567" class="social-btn" target="_blank">
-              <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
-            <a href="https://instagram.com/" class="social-btn" target="_blank">
-              <i class="fab fa-instagram"></i> Instagram
-            </a>
+
+          <div class="mac-disk-slot"></div>
+          <div class="mac-logo-dot"></div>
+        </div>
+        <div class="mac-base"></div>
+      </div>
+
+      <!-- наклейка-стикер под Mac -->
+      <div class="sticker">
+        <span>ЖАҚСЫЛЫҚ ТҰРСЫН FILES</span>
+      </div>
+
+    </div>
+
+    <!-- бегущая строка внизу первого экрана -->
+    <div class="marquee">
+      <div class="marquee-track" id="marquee-track">
+        <!-- содержимое генерируется в script.js (дублируется для бесшовности) -->
+      </div>
+    </div>
+
+    <div class="scroll-hint">scroll ↓</div>
+  </section>
+
+  <!-- спейсер: даёт «пространство» прокрутки, на котором экран 1 уезжает вверх -->
+  <div id="reveal-spacer"></div>
+
+  <!-- ===================== ЭКРАН 2 — светлый, лента работ ===================== -->
+  <section id="screen-work" class="screen">
+    <h2 class="work-title">Sample Work</h2>
+
+    <!-- горизонтальная лента: вертикальный скролл превращается в horizontal translate -->
+    <div class="work-track-wrap">
+      <div class="work-track" id="work-track">
+        <!-- карточки проектов генерируются циклом в script.js -->
+
+        <!-- последняя карточка — "About me" -->
+        <div class="paper-card about-card" data-rotate="-2">
+          <div class="tape tape-purple"></div>
+          <div class="paper-inner about-inner">
+            <p class="about-eyebrow">Let's get personal</p>
+            <h3>About me</h3>
+            <p class="about-text" id="about-text"></p>
+            <div class="about-contacts">
+              <a id="about-email" href="#">email</a>
+              <a id="about-tg" href="#" target="_blank" rel="noopener">telegram</a>
+            </div>
           </div>
+          <p class="paper-caption">About me</p>
+          <p class="paper-category">Жақсылық Тұрсын</p>
         </div>
-        <div class="contact-form-wrap">
-          <form class="contact-form" onsubmit="submitForm(event)">
-            <h3 data-i18n="form-title">Оставьте заявку</h3>
-            <div class="form-group">
-              <label data-i18n="form-name">Ваше имя</label>
-              <input type="text" data-i18n-ph="ph-name" placeholder="Введите имя" required />
-            </div>
-            <div class="form-group">
-              <label data-i18n="form-phone">Телефон / WhatsApp</label>
-              <input type="tel" placeholder="+7 700 000 00 00" />
-            </div>
-            <div class="form-group">
-              <label data-i18n="form-interest">Что вас интересует?</label>
-              <select>
-                <option value="" data-i18n="select-default">Выберите...</option>
-                <option data-i18n="select-milk">Коровье молоко</option>
-                <option data-i18n="select-kymyz">Кымыз</option>
-                <option data-i18n="select-cream">Сливки и масло</option>
-                <option data-i18n="select-ride1">Прогулка шагом</option>
-                <option data-i18n="select-ride2">Скачка верхом</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label data-i18n="form-msg">Сообщение</label>
-              <textarea data-i18n-ph="ph-msg" placeholder="Дополнительные пожелания..." rows="4"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary full-width" data-i18n="form-btn">Отправить заявку</button>
-            <div class="form-success" id="formSuccess" data-i18n="form-success">✅ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
-          </form>
-        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-logo">
-        <span class="logo-icon">🌿</span>
-        <span>Ферма <strong>Abdi</strong></span>
-      </div>
-      <p data-i18n="footer-copy">© 2024 Ферма Abdi. Все права защищены.</p>
-      <p data-i18n="footer-sub">Натуральные продукты и конные прогулки в Казахстане</p>
-    </div>
-  </footer>
+</div>
 
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/77001234567" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
-  <script src="main.js"></script>
+<!-- GSAP + ScrollTrigger через CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
